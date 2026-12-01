@@ -24,6 +24,9 @@ RUN pnpm run typecheck && pnpm run build
 # Dependabot (.github/dependabot.yml, docker ecosystem) keeps it from going stale automatically.
 FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS production
 
+# CVE-2026-124709: the pinned base ships libcrypto3/libssl3 3.5.9-r0, fixed in
+# 3.5.9-r2. Remove this line once the pinned base digest includes the fix.
+RUN apk upgrade --no-cache libcrypto3 libssl3
 RUN apk add --no-cache curl
 ENV NODE_ENV=production
 ENV PNPM_HOME="/home/nodeuser/.local/share/pnpm"
