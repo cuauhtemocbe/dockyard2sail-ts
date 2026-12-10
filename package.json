@@ -30,7 +30,7 @@
     "clean:install": "pnpm clean && pnpm install"
   },
   "dependencies": {
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
   },
   "pnpm": {
     "overrides": {
