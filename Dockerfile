@@ -27,6 +27,12 @@ FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a
 # CVE-2026-124709: the pinned base ships libcrypto3/libssl3 3.5.9-r0, fixed in
 # 3.5.9-r2. Remove this line once the pinned base digest includes the fix.
 RUN apk upgrade --no-cache libcrypto3 libssl3
+
+# CVE-2026-140044 (busybox, busybox-binsh, ssl_client) and CVE-2026-38754
+# (busybox, heap-overflow DoS): the pinned base ships busybox 1.37.0-r31, fixed
+# in 1.37.0-r32 and 1.37.0-r33 respectively. Remove this line once the pinned
+# base digest includes the fix.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
 RUN apk add --no-cache curl
 ENV NODE_ENV=production
 ENV PNPM_HOME="/home/nodeuser/.local/share/pnpm"
