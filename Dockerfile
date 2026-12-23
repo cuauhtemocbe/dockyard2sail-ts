@@ -1,5 +1,5 @@
 # ---------- Builder ----------
-FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS builder
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS builder
 
 RUN apk add --no-cache git
 ENV PNPM_HOME="/root/.local/share/pnpm"
@@ -22,7 +22,7 @@ RUN pnpm run typecheck && pnpm run build
 # production. Refresh the chain (and replace it in all three FROM lines) with:
 #   docker pull node:<tag> && docker inspect --format='{{index .RepoDigests 0}}' node:<tag>
 # Dependabot (.github/dependabot.yml, docker ecosystem) keeps it from going stale automatically.
-FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS production
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS production
 
 # CVE-2026-124709: the pinned base ships libcrypto3/libssl3 3.5.9-r0, fixed in
 # 3.5.9-r2. Remove this line once the pinned base digest includes the fix.
